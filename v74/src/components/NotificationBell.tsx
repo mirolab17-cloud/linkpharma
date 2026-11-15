@@ -64,10 +64,15 @@ export const NotificationBell: React.FC = () => {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const prevCountRef = useRef<number>(-1);
 
-  useEffect(() => {
-    if (!user) return;
+  const userUid = user?.uid;
+  const userCreatedAt = user?.createdAt;
 
-    const unsubscribe = subscribeToNotifications(user.uid, (list) => {
+  // نعتمد على uid وتاريخ الإنشاء فقط (وليس كائن user كاملاً) كي لا يُعاد الاشتراك
+  // ولا تُقرأ كل الإشعارات من جديد مع كل تحديث لملف المستخدم.
+  useEffect(() => {
+    if (!userUid) return;
+
+    const unsubscribe = subscribeToNotifications(userUid, (list) => {
       // إذا وصل إشعار جديد أثناء وجود المستخدم في الصفحة
       const unreadCount = list.filter((n) => !n.read).length;
       if (prevCountRef.current !== -1 && unreadCount > prevCountRef.current) {
@@ -79,10 +84,10 @@ export const NotificationBell: React.FC = () => {
       }
       prevCountRef.current = unreadCount;
       setNotifications(list);
-    }, user.createdAt);
+    }, userCreatedAt);
 
     return () => unsubscribe();
-  }, [user, info]);
+  }, [userUid, userCreatedAt, info]);
 
   // إغلاق القائمة عند النقر خارجها
   useEffect(() => {

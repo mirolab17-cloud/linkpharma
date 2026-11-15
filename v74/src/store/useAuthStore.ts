@@ -149,12 +149,28 @@ async function updatePresence(uid: string, countLogin: boolean): Promise<void> {
 let presenceHeartbeatTimer: ReturnType<typeof setInterval> | null = null;
 let presenceHeartbeatUid = '';
 let presenceVisibilityHandler: (() => void) | null = null;
+// احتساب الدخول ومزامنة علامة المدير يتمّان مرة واحدة فقط لكل تبويب/مستخدم.
+// السبب: كل تبويب له sessionId خاص به (sessionStorage)، وكان كل لقطة لمستند المستخدم
+// تُعيد كتابة lastLoginSessionId، فتتبادل التبويبات المفتوحة الكتابة بلا نهاية وتستنزف حصة Firestore.
+let presenceLoginCountedUid = '';
+let adminMarkerSyncedUid = '';
 function stopPresenceHeartbeat(): void {
   if (presenceHeartbeatTimer) clearInterval(presenceHeartbeatTimer);
   if (presenceVisibilityHandler && typeof document !== 'undefined') document.removeEventListener('visibilitychange', presenceVisibilityHandler);
   presenceHeartbeatTimer = null;
   presenceVisibilityHandler = null;
   presenceHeartbeatUid = '';
+  presenceLoginCountedUid = '';
+  adminMarkerSyncedUid = '';
+}
+/** يسجّل الدخول مرة واحدة لكل تبويب؛ لقطات المستند اللاحقة لا تكتب شيئاً (النبضة الدورية تكفي). */
+function countLoginOnce(uid: string): void {
+  if (presenceLoginCountedUid === uid) return;
+  presenceLoginCountedUid = uid;
+  void updatePresence(uid, true).catch((e) => {
+    presenceLoginCountedUid = '';
+    console.warn('[auth] presence update failed:', e);
+  });
 }
 function startPresenceHeartbeat(uid: string): void {
   if (typeof document === 'undefined' || presenceHeartbeatUid === uid) return;
@@ -399,7 +415,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
                 await setDoc(userDocRef, profile, { merge: true }).catch(() => null);
               }
 
-              if (shouldBeAdmin) {
+              if (shouldBeAdmin && adminMarkerSyncedUid !== fbUser.uid) {
+                adminMarkerSyncedUid = fbUser.uid;
                 try {
                   await setDoc(doc(db, 'admins', fbUser.uid), {
                     uid: fbUser.uid,
@@ -420,7 +437,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
                 isGoogleUser: isGoogle
               });
               startPresenceHeartbeat(fbUser.uid);
-              if (!get().isPharmacyPreview) void updatePresence(fbUser.uid, true).catch((e) => console.warn('[auth] presence update failed:', e));
+              if (!get().isPharmacyPreview) countLoginOnce(fbUser.uid);
             } else {
               // مستخدم جديد يسجل لأول مرة عبر Google -> ننتظر فحص المشرف بحد أقصى 3 ثوانٍ فقط
               await Promise.race([adminCheck, new Promise<void>((r) => setTimeout(r, 3000))]);
@@ -487,7 +504,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
                 isGoogleUser: isGoogle
               });
               startPresenceHeartbeat(fbUser.uid);
-              void updatePresence(fbUser.uid, true).catch((e) => console.warn('[auth] presence update failed:', e));
+              countLoginOnce(fbUser.uid);
             }
           } catch (innerErr) {
             console.error('Error handling user doc snapshot:', innerErr);
