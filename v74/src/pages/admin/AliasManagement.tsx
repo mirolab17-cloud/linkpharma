@@ -61,10 +61,13 @@ export const AliasManagement: React.FC = () => {
     setLoading(true);
     try {
       invalidateCache(['globalProductAliases_v1']);
-      const [loadedProducts, loadedAliases] = await Promise.all([getProducts(), getGlobalProductAliases()]);
-      setProducts(loadedProducts);
-      setAliases(loadedAliases);
+      // تحميل مستقل: فشل القاموس لا يمنع ظهور الأصناف، وفشل الأصناف لا يمنع ظهور القاموس.
+      const [productsResult, aliasesResult] = await Promise.allSettled([getProducts(), getGlobalProductAliases()]);
+      if (productsResult.status === 'fulfilled') setProducts(productsResult.value);
+      if (aliasesResult.status === 'fulfilled') setAliases(aliasesResult.value);
       setSelectedIds([]);
+      if (productsResult.status === 'rejected') error(`تعذر تحميل الأصناف: ${productsResult.reason instanceof Error ? productsResult.reason.message : 'خطأ غير معروف'}`);
+      if (aliasesResult.status === 'rejected') error(`تعذر تحميل قاموس الأسماء: ${aliasesResult.reason instanceof Error ? aliasesResult.reason.message : 'خطأ غير معروف'}`);
     } catch (exception) {
       error(exception instanceof Error ? exception.message : 'تعذر تحميل الكتالوج وقاموس الأسماء.');
     } finally {

@@ -77,10 +77,13 @@ export const QuickLink: React.FC = () => {
     let cancelled = false;
     (async () => {
       try {
-        const [loadedProducts, loadedAliases] = await Promise.all([getProducts(), getGlobalProductAliases()]);
+        // تحميل مستقل: فشل القاموس لا يمنع ظهور الأصناف، وفشل الأصناف لا يمنع ظهور القاموس.
+        const [productsResult, aliasesResult] = await Promise.allSettled([getProducts(), getGlobalProductAliases()]);
         if (cancelled) return;
-        setProducts(loadedProducts);
-        setAliases(loadedAliases);
+        if (productsResult.status === 'fulfilled') setProducts(productsResult.value);
+        if (aliasesResult.status === 'fulfilled') setAliases(aliasesResult.value);
+        if (productsResult.status === 'rejected') error(`تعذر تحميل الأصناف: ${productsResult.reason?.message || 'خطأ غير معروف'}`);
+        if (aliasesResult.status === 'rejected') error(`تعذر تحميل قاموس الأسماء العام: ${aliasesResult.reason?.message || 'خطأ غير معروف'}`);
       } catch (exception: any) {
         if (!cancelled) error(exception?.message || 'تعذر تحميل الأصناف وقاموس الأسماء العام.');
       } finally {

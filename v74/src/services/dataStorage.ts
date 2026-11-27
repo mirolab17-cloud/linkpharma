@@ -693,11 +693,25 @@ export async function getProductsFromServer(): Promise<Product[]> {
   if (pending) return pending;
 
   const request = (async () => {
-    const snapshot = await getDocsFromServer(collection(db, 'products'));
-    const products = snapshot.docs.map((item) => ({ id: item.id, ...item.data() } as Product));
-    setLocal(STORAGE_KEYS.products, products);
-    invalidateCache(['products']);
-    return products;
+    try {
+      const snapshot = await getDocsFromServer(collection(db, 'products'));
+      const products = snapshot.docs.map((item) => ({ id: item.id, ...item.data() } as Product));
+      setLocal(STORAGE_KEYS.products, products);
+      invalidateCache(['products']);
+      return products;
+    } catch (serverError) {
+      // الجلب المباشر قد يفشل (شبكة بطيئة/long-polling/حصة)؛ نجرب المستمع الحي ثم النسخة المحلية قبل الاستسلام.
+      console.warn('[products] direct server fetch failed; falling back', serverError);
+      try {
+        const live = await getProducts();
+        if (live.length) return live;
+      } catch (liveError) {
+        console.warn('[products] live fallback failed', liveError);
+      }
+      const cached = getLocal<Product>(STORAGE_KEYS.products);
+      if (cached.length) return cached;
+      throw serverError;
+    }
   })();
 
   inFlightRequests.set(requestKey, request);

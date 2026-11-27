@@ -318,18 +318,28 @@ export const ImportPrices: React.FC = () => {
   const loadBaseData = async () => {
     try {
       setLoadingGlobalAliases(true);
-      const [sups, prods, ings, batches, settings, platformAliases] = await Promise.all([
+      // كل مصدر يُحمَّل باستقلال: فشل مصدر واحد (مثل سجل الدفعات أو الإعدادات) لا يُفرغ الأصناف والموردين.
+      const settled = await Promise.allSettled([
         getSuppliers(),
         getProductsFromServer(),
         getActiveIngredients(),
         getImportBatches(),
         getSystemSettings(),
-        getGlobalProductAliases().catch((aliasError) => {
-          console.error('تعذر تحميل قاموس الأسماء العام', aliasError);
-          warning('تعذر تحميل القاموس العام حالياً؛ ستعمل المطابقة بالأسماء الأساسية وروابط المورد المحفوظة فقط.');
-          return [] as ProductAlias[];
-        }),
+        getGlobalProductAliases(),
       ]);
+      const pick = <T,>(index: number, fallback: T, label: string): T => {
+        const outcome = settled[index];
+        if (outcome.status === 'fulfilled') return outcome.value as T;
+        console.error(`تعذر تحميل ${label}`, outcome.reason);
+        return fallback;
+      };
+      const sups = pick(0, [] as Awaited<ReturnType<typeof getSuppliers>>, 'الموردين');
+      const prods = pick(1, [] as Product[], 'الأصناف');
+      const ings = pick(2, [] as Awaited<ReturnType<typeof getActiveIngredients>>, 'المواد الفعالة');
+      const batches = pick(3, [] as Awaited<ReturnType<typeof getImportBatches>>, 'سجل الدفعات');
+      const platformAliases = pick(5, [] as ProductAlias[], 'قاموس الأسماء العام');
+      if (settled[1].status === 'rejected') error('تعذر جلب الأصناف من الخادم. اضغط «تحديث قائمة الأصناف» لإعادة المحاولة.');
+      if (settled[5].status === 'rejected') warning('تعذر تحميل القاموس العام حالياً؛ ستعمل المطابقة بالأسماء الأساسية وروابط المورد المحفوظة فقط.');
       const pharmacySupplierIds = user?.role === 'pharmacy' && user.pharmacyCatalogPermissions?.managePrices ? user.pharmacyCatalogPermissions.priceSupplierIds || [] : [];
       const scopedSuppliers = user?.role === 'representative' ? sups.filter((supplier) => supplier.id === user.supplierId) : user?.role === 'pharmacy' ? sups.filter((supplier) => pharmacySupplierIds.includes(supplier.id) && supplier.status === 'active') : sups;
       setSuppliers(scopedSuppliers);
