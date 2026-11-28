@@ -126,12 +126,12 @@ export const Login: React.FC = () => {
             <div className="lpx-actions">
               <button type="button" onClick={handleGoogleAuth} disabled={loading || isSubmitting} className="lpx-btn lpx-google">
                 {loading || isSubmitting ? <><PharmacyBrandLoader size="xs" glow={false}/><span>جارٍ تسجيل الدخول...</span></> : <>
-                  <svg aria-hidden="true" className="w-6 h-6 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l3.66-2.85z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+                  <span className="lpx-ico"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l3.66-2.85z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg></span>
                   <span>المتابعة بحساب Google</span>
                 </>}
               </button>
 
-              {loginWhatsAppEnabled && <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="lpx-btn lpx-wa"><MessageCircle size={22}/><span>المتابعة عبر WhatsApp</span></a>}
+              {loginWhatsAppEnabled && <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="lpx-btn lpx-wa"><span className="lpx-ico"><MessageCircle size={18}/></span><span>المتابعة عبر WhatsApp</span></a>}
             </div>
 
             <div className="lpx-secure"><span/><Lock size={13}/><em>دخول آمن إلى منصتك</em><span/></div>
@@ -149,7 +149,7 @@ const CSS = `
 @property --lpx-a{syntax:'<angle>';initial-value:0deg;inherits:false}
 .lpx{--gold:#e9cf8f;--gold2:#c9a24a;--em:#10d9a5;--cy:#5eead4;position:relative;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:'Cairo',sans-serif;color:#fff;overflow:hidden;background:#010f0e}
 .lpx,.lpx *{box-sizing:border-box}
-.lpx-btn>svg{width:22px;height:22px;flex:none}
+.lpx-ico{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none}
 .lpx-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 18% 18%,rgba(16,185,138,.30),transparent 60%),radial-gradient(ellipse 50% 45% at 88% 88%,rgba(56,189,248,.16),transparent 60%),radial-gradient(ellipse 40% 30% at 70% 10%,rgba(233,207,143,.10),transparent 60%),linear-gradient(160deg,#01100f,#021a18 45%,#032622)}
 .lpx-grain{position:absolute;inset:0;opacity:.10;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 .lpx-shell{position:relative;z-index:1;width:100%;max-width:1200px;height:min(740px,calc(100dvh - 48px));min-height:600px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(380px,.9fr);border-radius:36px;overflow:hidden;background:rgba(3,30,27,.55);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(233,207,143,.18),inset 0 1px 0 rgba(255,255,255,.08)}
@@ -194,15 +194,16 @@ const CSS = `
 .lpx-sub{margin:10px 0 0;font-size:13px;line-height:1.9;color:#8fc5b8}
 .lpx-error{display:flex;gap:8px;align-items:flex-start;margin-bottom:16px;padding:12px 14px;border-radius:16px;background:rgba(244,63,94,.12);border:1px solid rgba(251,113,133,.4);color:#fecdd3;font-size:12px;line-height:1.7}
 .lpx-actions{display:grid;gap:12px}
-.lpx-btn{position:relative;overflow:hidden;min-height:58px;width:100%;display:flex;align-items:center;justify-content:center;gap:12px;border-radius:18px;border:0;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .3s,filter .3s}
-.lpx-btn:before{content:"";position:absolute;top:0;bottom:0;width:55%;right:-80%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:lpxsheen 4.2s infinite}
-@keyframes lpxsheen{0%,60%{right:-80%}100%{right:150%}}
-.lpx-btn:hover{transform:translateY(-2px)}
+.lpx-btn{position:relative;overflow:hidden;min-height:52px;width:100%;display:flex;align-items:center;justify-content:center;gap:12px;border-radius:16px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s,box-shadow .3s}
+.lpx-btn:hover{transform:translateY(-1px)}
 .lpx-btn:active{transform:scale(.985)}
 .lpx-btn:disabled{opacity:.65;cursor:wait}
-.lpx-google{background:linear-gradient(180deg,#fff,#e9f2f1);color:#0c2b2c;box-shadow:0 16px 36px rgba(0,0,0,.4),inset 0 -2px 0 rgba(0,0,0,.06)}
-.lpx-wa{background:linear-gradient(135deg,#14dba8,#07866c);color:#fff;box-shadow:0 16px 38px rgba(16,185,138,.4),inset 0 1px 0 rgba(255,255,255,.4)}
-.lpx-wa:before{animation-delay:1.4s}
+.lpx-google{color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(233,207,143,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 26px rgba(0,0,0,.28)}
+.lpx-google:hover{border-color:#e9cf8f;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.06))}
+.lpx-google .lpx-ico{background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.lpx-wa{color:#c8fbec;background:linear-gradient(135deg,rgba(16,217,165,.2),rgba(16,217,165,.07));border:1px solid rgba(94,234,212,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 26px rgba(16,185,138,.16)}
+.lpx-wa:hover{border-color:#5eead4;background:linear-gradient(135deg,rgba(16,217,165,.28),rgba(16,217,165,.1))}
+.lpx-wa .lpx-ico{background:rgba(16,217,165,.22);color:#5eead4}
 .lpx-secure{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:20px;font-size:11px;color:#6fa89b}
 .lpx-secure span{height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(233,207,143,.4),transparent)}
 .lpx-secure em{font-style:normal}
@@ -231,18 +232,17 @@ const CSS = `
   .lpx-card{max-width:none;border-radius:32px;padding:12px 22px 18px;background:rgba(2,24,22,.86);box-shadow:0 -20px 60px rgba(0,0,0,.45),0 20px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1)}
   .lpx-grab{display:block;width:42px;height:4px;border-radius:4px;margin:0 auto 14px;background:linear-gradient(90deg,transparent,#e9cf8f,transparent);opacity:.7}
   .lpx-head{margin-bottom:16px}.lpx-head h2{font-size:26px}.lpx-kicker{font-size:11px;margin-bottom:6px}.lpx-sub{display:none}
-  .lpx-btn{min-height:56px}
-  .lpx-secure{margin-top:14px}
+    .lpx-secure{margin-top:14px}
   .lpx-remember{margin-top:12px}
   .lpx-foot{display:none}
 }
 @media(max-width:760px) and (max-height:720px){
-  .lpx-stats{display:none}.lpx-pill{display:none}.lpx-zone{min-height:70px}.lpx-btn{min-height:52px}.lpx-head{margin-bottom:12px}.lpx-secure{margin-top:10px}.lpx-remember{margin-top:8px}
+  .lpx-stats{display:none}.lpx-pill{display:none}.lpx-zone{min-height:70px}.lpx-head{margin-bottom:12px}.lpx-secure{margin-top:10px}.lpx-remember{margin-top:8px}
 }
 @media(min-width:761px) and (max-height:700px){.lpx-shell{height:calc(100dvh - 32px);min-height:0}.lpx{padding:16px}.lpx-lead{display:none}}
 @media(prefers-reduced-motion:reduce){
   .lpx-in{opacity:1;transform:none;animation:none}
-  .lpx-card:before,.lpx-btn:before,.lpx-chip{animation:none}
+  .lpx-card:before,.lpx-chip{animation:none}
   .lpx-btn{transition:none}
 }
 `;

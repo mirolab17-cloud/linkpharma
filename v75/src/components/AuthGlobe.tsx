@@ -113,7 +113,7 @@ export const AuthGlobe: React.FC<{ className?: string }> = ({ className }) => {
       ctx.globalCompositeOperation = 'lighter';
 
       const halo = ctx.createRadialGradient(cx, cy, sc * 0.2, cx, cy, sc * 1.6);
-      halo.addColorStop(0, 'rgba(16,185,138,.26)');
+      halo.addColorStop(0, 'rgba(16,185,138,.2)');
       halo.addColorStop(1, 'rgba(16,185,138,0)');
       ctx.fillStyle = halo;
       ctx.fillRect(0, 0, W, H);
@@ -162,7 +162,7 @@ export const AuthGlobe: React.FC<{ className?: string }> = ({ className }) => {
         const x = pp[i][0] + (pp[j][0] - pp[i][0]) * k;
         const y = pp[i][1] + (pp[j][1] - pp[i][1]) * k;
         const z = pp[i][2] + (pp[j][2] - pp[i][2]) * k;
-        const s = 11 + 9 * (z + 1.2);
+        const s = 7 + 6 * (z + 1.2);
         ctx.globalAlpha = Math.min(1, Math.max(0.15, 0.35 + z * 0.5));
         ctx.drawImage(sprites[u.hue ? 1 : 0], x - s, y - s, s * 2, s * 2);
         ctx.globalAlpha = 1;
@@ -173,7 +173,7 @@ export const AuthGlobe: React.FC<{ className?: string }> = ({ className }) => {
         .sort((a, b) => a.p[2] - b.p[2])
         .forEach(({ p, n }) => {
           const tw = 0.75 + 0.25 * Math.sin(t * 0.003 + n.ph);
-          const s = (8 + (11 * (p[2] + 1)) / 2) * p[3] * 0.9 * tw;
+          const s = (8 + (11 * (p[2] + 1)) / 2) * p[3] * 0.62 * tw;
           ctx.globalAlpha = Math.min(1, Math.max(0.2, 0.25 + (p[2] + 1) * 0.45));
           ctx.drawImage(sprites[n.t], p[0] - s, p[1] - s, s * 2, s * 2);
         });
