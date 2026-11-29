@@ -31,7 +31,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, isSidebarOpen }
   };
 
   return (
-    <header className="sticky top-0 z-30 app-header bg-white/95 backdrop-blur border-b border-slate-200 transition-colors duration-200">
+    <header className="sticky top-0 z-30 app-header border-b transition-colors duration-200">
       <div className="max-w-7xl mx-auto w-full px-2.5 sm:px-6 min-h-16 flex items-center justify-between gap-1.5 sm:gap-4">
         {/* الجانب الأيمن: زر القائمة والشعار */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">

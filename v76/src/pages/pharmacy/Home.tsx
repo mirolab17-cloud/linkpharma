@@ -212,11 +212,11 @@ export const PharmacyHome: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-5" dir="rtl">
-      <div>
-        <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+      <div className="lp-hero">
+        <h1 className="text-xl sm:text-2xl font-extrabold text-white">
           أهلاً{greetingName ? `، ${greetingName}` : ''} 👋
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500 mt-1">نظرة سريعة على نشاط صيدليتك هذا الشهر</p>
+        <p className="text-xs sm:text-sm text-white/80 mt-1">نظرة سريعة على نشاط صيدليتك هذا الشهر</p>
       </div>
 
       {loading ? (
@@ -348,7 +348,7 @@ const SummaryCard: React.FC<{
   value: string;
   hint: string;
 }> = ({ icon, tone, label, value, hint }) => (
-  <div className="bg-white border border-slate-200 rounded-2xl p-4">
+  <div className="bg-white/90 border border-emerald-100 rounded-3xl p-4 shadow-[0_10px_30px_-18px_rgba(14,124,102,.35)]">
     <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
       <span className={`w-8 h-8 rounded-xl flex items-center justify-center ${TONES[tone]}`}>{icon}</span>
       {label}
@@ -363,7 +363,7 @@ const SummaryCard: React.FC<{
 const QuickLink: React.FC<{ to: string; icon: React.ReactNode; label: string }> = ({ to, icon, label }) => (
   <Link
     to={to}
-    className="bg-white border border-slate-200 hover:border-[#0f9d7a] rounded-2xl p-4 flex items-center justify-between gap-3 transition"
+    className="bg-white/90 border border-emerald-100 hover:border-[#1fa683] hover:-translate-y-0.5 rounded-3xl p-4 shadow-[0_10px_30px_-20px_rgba(14,124,102,.35)] flex items-center justify-between gap-3 transition"
   >
     <span className="flex items-center gap-3 font-bold text-sm text-slate-800">
       <span className="w-9 h-9 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center">{icon}</span>

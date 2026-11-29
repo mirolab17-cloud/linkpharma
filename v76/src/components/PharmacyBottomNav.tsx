@@ -8,7 +8,7 @@ export const PharmacyBottomNav: React.FC = () => {
   const cartItemsCount = useCartStore((s) => s.getTotalItemsCount());
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 md:hidden app-bottom-nav">
+    <nav className="fixed bottom-0 left-0 right-0 z-40 md:hidden app-bottom-nav">
       <div className="grid grid-cols-5 min-h-16">
         <NavLink
           to="/app/home"

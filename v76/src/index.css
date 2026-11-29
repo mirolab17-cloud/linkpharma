@@ -1,6 +1,22 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* V76 — soft light identity (matches landing + login) */
+@theme {
+  --color-slate-50: #f6faf8;
+  --color-slate-100: #edf4f1;
+  --color-slate-200: #dbe8e3;
+  --color-slate-300: #c3d6cf;
+  --color-slate-400: #93a9a6;
+  --color-slate-500: #6b8584;
+  --color-slate-600: #4d6e6e;
+  --color-slate-700: #34585a;
+  --color-slate-800: #1d4446;
+  --color-slate-900: #12383a;
+  --color-emerald-50: #eaf8f3;
+  --color-emerald-100: #d3f0e6;
+}
+
 @layer base {
   * {
     font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -114,8 +130,9 @@
 
 /* يمنع تحديث المتصفح الأصلي عند السحب؛ نستخدم السحب للتحديث الخاص بالتطبيق */
 body {
-  background: #f8fafc;
-  color: #0f172a;
+  background: radial-gradient(900px 500px at 100% -10%, rgba(31,166,131,.10), transparent 60%), radial-gradient(800px 480px at -10% 0%, rgba(59,156,207,.09), transparent 60%), #f6faf8;
+  background-attachment: fixed;
+  color: #12383a;
   overscroll-behavior-y: auto;
   touch-action: pan-y;
 }
@@ -182,3 +199,16 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   .invoice-print-root > div { max-height: none !important; width: 100% !important; max-width: none !important; box-shadow: none !important; border: 0 !important; }
   .invoice-print-root .overflow-y-auto { overflow: visible !important; }
 }
+
+/* V76 shells */
+.app-header { background: rgba(255,255,255,.78) !important; backdrop-filter: blur(14px) saturate(1.4); border-color: rgba(31,166,131,.14) !important; box-shadow: 0 6px 24px -14px rgba(14,124,102,.25); }
+.app-bottom-nav { left: .75rem !important; right: .75rem !important; bottom: calc(.5rem + env(safe-area-inset-bottom)) !important; border: 1px solid rgba(31,166,131,.16) !important; border-radius: 1.5rem; background: rgba(255,255,255,.88) !important; backdrop-filter: blur(16px); box-shadow: 0 14px 36px -12px rgba(14,124,102,.35); padding-bottom: 0 !important; min-height: 4rem !important; }
+.app-pharmacy-shell { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+.lp-hero { position: relative; overflow: hidden; border-radius: 1.75rem; padding: 1.25rem 1.25rem 1.4rem; color: #fff; background: linear-gradient(135deg,#0e7c66 0%,#1fa683 58%,#3b9ccf 120%); box-shadow: 0 20px 44px -22px rgba(14,124,102,.6); }
+.lp-hero::before, .lp-hero::after { content:''; position:absolute; border-radius:50%; background: rgba(255,255,255,.12); pointer-events:none; }
+.lp-hero::before { width: 14rem; height: 14rem; left: -4rem; top: -6rem; }
+.lp-hero::after { width: 9rem; height: 9rem; right: -2rem; bottom: -4rem; background: rgba(255,255,255,.08); }
+.lp-hero > * { position: relative; z-index: 1; }
+.lp-hero-btn { display:inline-flex; align-items:center; gap:.4rem; padding:.55rem .95rem; border-radius:.9rem; font-size:.75rem; font-weight:800; background: rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35); color:#fff; backdrop-filter: blur(6px); transition: background .2s; }
+.lp-hero-btn:hover { background: rgba(255,255,255,.3); }
+.lp-hero-btn:disabled { opacity:.6; }

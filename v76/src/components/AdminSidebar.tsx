@@ -51,10 +51,10 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isOpen, onClose, col
   const [openGroups, setOpenGroups] = useState<string[]>(activeGroup ? [activeGroup.id] : ['daily']);
   useEffect(() => { if (activeGroup && !openGroups.includes(activeGroup.id)) setOpenGroups((old) => [...old, activeGroup.id]); }, [activeGroup?.id]);
   const toggleGroup = (id: string) => setOpenGroups((old) => old.includes(id) ? old.filter((item) => item !== id) : [...old, id]);
-  const itemClass = (active: boolean) => `flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-bold transition ${active ? 'bg-emerald-50 text-[#0f9d7a] shadow-xs' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`;
+  const itemClass = (active: boolean) => `flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-bold transition ${active ? 'bg-linear-to-l from-[#1fa683]/15 to-[#3b9ccf]/10 text-[#0e7c66] shadow-xs' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`;
   return <>
     {isOpen && <div className="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs lg:hidden" onClick={onClose}/>}
-    <aside className={`fixed lg:sticky top-16 z-40 flex h-[calc(100vh-4rem)] flex-col justify-between border-l border-slate-200 bg-white transition-all duration-300 ${isOpen ? 'right-0 w-[min(19rem,calc(100vw-1rem))]' : '-right-[19rem] lg:right-0'} ${collapsed ? 'lg:w-20' : 'lg:w-72'}`}>
+    <aside className={`fixed lg:sticky top-16 z-40 flex h-[calc(100vh-4rem)] flex-col justify-between border-l border-emerald-100 bg-white/80 backdrop-blur transition-all duration-300 ${isOpen ? 'right-0 w-[min(19rem,calc(100vw-1rem))]' : '-right-[19rem] lg:right-0'} ${collapsed ? 'lg:w-20' : 'lg:w-72'}`}>
       <div className="flex-1 space-y-2 overflow-y-auto p-3">
         <NavLink to="/admin" end onClick={onClose} className={({ isActive }) => itemClass(isActive)} title={collapsed ? 'الرئيسية' : undefined}><LayoutDashboard className="h-5 w-5 shrink-0"/>{!collapsed && <span>الرئيسية</span>}</NavLink>
         {groups.map((group) => {

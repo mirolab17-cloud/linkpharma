@@ -255,25 +255,25 @@ export const AdminDashboard: React.FC = () => {
   return (
     <div className="space-y-8 pb-12">
       {/* رأس الصفحة مع أزرار التحكم بالبيانات التجريبية */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="lp-hero flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight">
+          <h1 className="text-2xl font-black text-white tracking-tight">
             لوحة الإدارة الرئيسية
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-white/80 mt-1">
             نظرة شاملة على قاعدة الأصناف، المستودعات، الصيدليات، وأحدث عمليات الاستيراد
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
 
-          <button onClick={() => void loadDashboard()} disabled={loading} className="px-3.5 py-2 rounded-xl bg-white text-[#0f9d7a] border border-emerald-200 text-xs font-bold transition flex items-center gap-1.5 disabled:opacity-50">
+          <button onClick={() => void loadDashboard()} disabled={loading} className="lp-hero-btn">
             {loading ? 'تحميل...' : summaryLoaded ? 'تحديث المؤشرات' : 'تحميل المؤشرات'}
           </button>
           <button
             onClick={handleSeed}
             disabled={actionLoading}
-            className="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100/80 text-[#0f9d7a] border border-emerald-200 text-xs font-bold transition flex items-center gap-1.5 shadow-2xs active:scale-95 disabled:opacity-50"
+            className="lp-hero-btn"
             title="إضافة 10 مواد فعالة و30 صنفاً و3 موردين مع أسعارها للمعاينة الفورية"
           >
             <Sparkles className="w-4 h-4" />
@@ -283,7 +283,7 @@ export const AdminDashboard: React.FC = () => {
           <button
             onClick={() => setConfirmClearOpen(true)}
             disabled={actionLoading}
-            className="p-2 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 hover:border-rose-200 text-xs font-bold transition shadow-2xs active:scale-95 disabled:opacity-50"
+            className="lp-hero-btn"
             title="مسح كل البيانات"
           >
             <Trash2 className="w-4 h-4" />
