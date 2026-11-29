@@ -229,6 +229,8 @@ const CSS = `
 /* support chat bubble */
 .lpx-chat{position:fixed;left:18px;bottom:18px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:12px;padding-bottom:env(safe-area-inset-bottom)}
 .lpx-chat-fab{position:relative;width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;color:#fff;display:grid;place-items:center;background:linear-gradient(145deg,#34d27b,#17a45a);box-shadow:0 12px 28px rgba(23,164,90,.38);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.lpx-chat{pointer-events:none}
+.lpx-chat-fab,.lpx-chat.open .lpx-chat-panel{pointer-events:auto}
 .lpx-chat-fab:hover{transform:scale(1.06)}
 .lpx-chat-fab:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(52,210,123,.5);animation:lpxpulse 3s infinite;pointer-events:none}
 @keyframes lpxpulse{0%{transform:scale(.95);opacity:.8}100%{transform:scale(1.3);opacity:0}}
