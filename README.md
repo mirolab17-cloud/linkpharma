@@ -4,7 +4,9 @@
 
 ---
 
-> أحدث نسخة v75 (صفحة هبوط متحركة ثلاثية الأبعاد): [فتح الموقع](https://mirolab17-cloud.github.io/linkpharma/v75/) · [سجل التغييرات](./v75/CHANGELOG-V75.md).
+> أحدث نسخة v76 (تصميم فاتح مريح للعين + فقاعة دعم واتساب): [فتح الموقع](https://mirolab17-cloud.github.io/linkpharma/v76/) · [سجل التغييرات](./v76/CHANGELOG-V76.md).
+
+> النسخة السابقة v75 (صفحة هبوط متحركة ثلاثية الأبعاد): [فتح الموقع](https://mirolab17-cloud.github.io/linkpharma/v75/) · [سجل التغييرات](./v75/CHANGELOG-V75.md).
 
 > نسخة v37 المحسّنة: [فتح الموقع](https://mirolab17-cloud.github.io/linkpharma/v37/) · [سجل التغييرات](./v37/V37_CHANGELOG_AR.md).
 

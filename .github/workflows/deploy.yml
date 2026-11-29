@@ -737,6 +737,20 @@ jobs:
           cp -r dist/. ../dist/v75/
           cd ..
 
+          # Build V76: soft light theme for landing + login, support chat bubble
+          cd v76
+          npm ci --legacy-peer-deps --no-audit --no-fund
+          npm run lint
+          npm run test:catalog-import
+          npm run test:product-matching
+          npm run test:quick-link
+          npm run test:alias-suggestions
+          npx tsx test/importRows.test.ts
+          npm run build
+          mkdir -p ../dist/v76
+          cp -r dist/. ../dist/v76/
+          cd ..
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
