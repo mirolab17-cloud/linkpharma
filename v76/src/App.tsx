@@ -44,6 +44,7 @@ const OrderStats = lazy(() => importWithRecovery(() => import('./pages/admin/Ord
 const AdminOrders = lazy(() => importWithRecovery(() => import('./pages/admin/Orders').then(m => ({ default: m.AdminOrders }))));
 const ControlCenter = lazy(() => importWithRecovery(() => import('./pages/admin/ControlCenter').then(m => ({ default: m.ControlCenter }))));
 const CatalogImport = lazy(() => importWithRecovery(() => import('./pages/admin/CatalogImport').then(m => ({ default: m.CatalogImport }))));
+const PackSizeUpdate = lazy(() => importWithRecovery(() => import('./pages/admin/PackSizeUpdate').then(m => ({ default: m.PackSizeUpdate }))));
 const CatalogSnapshots = lazy(() => importWithRecovery(() => import('./pages/admin/CatalogSnapshots').then(m => ({ default: m.CatalogSnapshots }))));
 const V18Operations = lazy(() => importWithRecovery(() => import('./pages/admin/V18Operations').then(m => ({ default: m.V18Operations }))));
 const RepresentativeRequests = lazy(() => importWithRecovery(() => import('./pages/admin/RepresentativeRequests').then(m => ({ default: m.RepresentativeRequests }))));
@@ -378,6 +379,7 @@ export default function App() {
           <Route path="control-center" element={<ControlCenter />} />
               <Route path="operations" element={<V18Operations />} />
           <Route path="catalog-import" element={<CatalogImport />} />
+          <Route path="pack-size" element={<PackSizeUpdate />} />
           <Route path="catalog-snapshots" element={<CatalogSnapshots />} />
           <Route path="representatives" element={<RepresentativeRequests />} />
           <Route path="audit-log" element={<AuditLog />} />

@@ -801,6 +801,39 @@ export async function saveProductsBatch(
   return products;
 }
 
+export interface PackSizeChange { id: string; before: string; after: string }
+
+/**
+ * تحديث حقل packSize فقط لمجموعة أصناف (للإدارة). كتابة مجمّعة (حتى 400 صنف لكل دفعة)
+ * لتقليل استهلاك حصة Firestore، ويرجع القيم السابقة للتراجع.
+ */
+export async function updateProductsPackSizeBatch(updates: Array<{ id: string; packSize: string }>): Promise<PackSizeChange[]> {
+  if (updates.length === 0) return [];
+  const actor = useAuthStore.getState().user;
+  if (!actor || actor.role !== 'admin') throw new Error('لا تملك صلاحية تعديل الأصناف.');
+  const current = new Map((await getProducts()).map((product) => [product.id, product]));
+  const unique = [...new Map(updates.map((item) => [item.id, item])).values()].filter((item) => current.has(item.id));
+  const changes: PackSizeChange[] = unique.map((item) => ({ id: item.id, before: String(current.get(item.id)?.packSize ?? ''), after: item.packSize.trim() }));
+  const CHUNK = 400;
+  for (let start = 0; start < changes.length; start += CHUNK) {
+    const chunk = changes.slice(start, start + CHUNK);
+    if (isFirebaseConfigured) {
+      const batch = writeBatch(db);
+      chunk.forEach((change) => batch.update(doc(db, 'products', change.id), { packSize: change.after }));
+      await batch.commit();
+    }
+    const byId = new Map(chunk.map((change) => [change.id, change.after]));
+    const local = getLocal<Product>(STORAGE_KEYS.products).map((product) => byId.has(product.id) ? { ...product, packSize: byId.get(product.id)! } : product);
+    setLocal(STORAGE_KEYS.products, local);
+    chunk.forEach((change) => {
+      const product = current.get(change.id);
+      if (product) updateLiveCollection('products', STORAGE_KEYS.products, { ...product, packSize: change.after });
+    });
+    invalidateCache(['products', 'prices']);
+  }
+  return changes;
+}
+
 export async function deleteProducts(ids: string[]): Promise<void> {
   invalidateCache(['products', 'prices']);
   if (isFirebaseConfigured) {

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Activity, BadgePercent, BarChart3, Bell, Building2, ChevronDown, ChevronLeft, ChevronRight, ClipboardList, Command, CopyCheck, CreditCard, Database, Eye, FlaskConical, LayoutDashboard, Pill, LayoutTemplate, ScrollText, ShieldCheck, Truck, UploadCloud, UserRoundCheck, MonitorSmartphone, Zap, Beaker } from 'lucide-react';
+import { Activity, BadgePercent, BarChart3, Bell, Building2, ChevronDown, ChevronLeft, ChevronRight, ClipboardList, Command, CopyCheck, CreditCard, Database, Eye, FlaskConical, LayoutDashboard, Pill, LayoutTemplate, ScrollText, ShieldCheck, Truck, UploadCloud, UserRoundCheck, MonitorSmartphone, Zap, Beaker, Package } from 'lucide-react';
 
 interface AdminSidebarProps { isOpen: boolean; onClose: () => void; collapsed: boolean; onToggleCollapse: () => void; }
 type MenuItem = { to: string; label: string; icon: React.ElementType; end?: boolean };
@@ -26,6 +26,7 @@ const groups: Array<{ id: string; title: string; icon: React.ElementType; items:
     { to: '/admin/ingredients', label: 'المواد الفعالة', icon: FlaskConical },
     { to: '/admin/dosage-forms', label: 'Dosage Forms', icon: Beaker },
     { to: '/admin/catalog-import', label: 'استيراد الكتالوج', icon: UploadCloud },
+    { to: '/admin/pack-size', label: 'تحديث حجم العبوة', icon: Package },
     { to: '/admin/product-quality', label: 'جودة الكتالوج والتكرار', icon: CopyCheck },
   ]},
   { id: 'plans', title: 'الباقات والاشتراكات', icon: CreditCard, items: [

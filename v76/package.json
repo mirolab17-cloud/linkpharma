@@ -12,6 +12,7 @@
     "lint": "tsc --noEmit",
     "test:catalog-import": "tsx test/catalogImport.test.ts",
     "test:product-matching": "tsx test/productMatching.test.ts",
+    "test:pack-size": "tsx test/packSizeImport.test.ts",
     "test:quick-link": "tsx test/quickLink.test.ts",
     "test:alias-suggestions": "tsx test/aliasSuggestions.test.ts",
     "test:rules": "tsx ./node_modules/mocha/bin/mocha.js test/firestore-v25.rules.test.ts --timeout 15000",
