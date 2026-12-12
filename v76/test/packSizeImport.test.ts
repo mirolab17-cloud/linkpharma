@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
-import { classifyPackChange, cleanPackSize, matchPackRows, samePackSize } from '../src/utils/packSizeImport';
+import { classifyPackChange, cleanPackSize, hasPackConflict, matchPackRows, samePackSize } from '../src/utils/packSizeImport';
 import type { Product } from '../src/types';
+import { normalizeAliasValue } from '../src/utils/productAliases';
 
 const product = (id: string, tradeName: string, extra: Partial<Product> = {}): Product => ({
   id, tradeName, normalizedName: tradeName.toLowerCase(), form: '', strength: '', manufacturer: '', category: 'عام', activeIngredientId: '', ...extra,
@@ -28,4 +29,11 @@ assert.ok(result[0].productId === 'p1' || result[0].suggestionIds.includes('p1')
 assert.equal(result[1].productId, 'p2');
 assert.equal(result[2].productId, '');
 assert.equal(result[2].status, 'none');
+assert.equal(hasPackConflict(['20 TAB', '20 F.C TAB']), false);
+assert.equal(hasPackConflict(['24 F.C TAB', '48 F.C TAB']), true);
+const remembered = matchPackRows([{ index: 0, rowNumber: 2, name: 'ZZZ unknown thing', unit: '10' }], catalog, [
+  { id: 'a1', supplierId: '*', scope: 'global', productId: 'p3', rawName: 'ZZZ unknown thing', normalizedName: normalizeAliasValue('ZZZ unknown thing'), identityKey: 'k', createdAt: '', createdByUid: '' },
+]);
+assert.equal(remembered[0].productId, 'p3');
+assert.equal(remembered[0].matchedBy, 'alias');
 console.log('packSizeImport tests passed');

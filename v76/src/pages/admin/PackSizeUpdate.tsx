@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import * as XLSX from 'xlsx';
 import { UploadCloud, Download, CheckCircle2, AlertTriangle, FileSpreadsheet, Undo2, Pencil, X, Search } from 'lucide-react';
-import { getProducts, updateProductsPackSizeBatch, rebuildCatalogSnapshots, PackSizeChange } from '../../services/dataStorage';
-import { Product } from '../../types';
+import { getProducts, getGlobalProductAliases, saveGlobalProductAliasesBatch, updateProductsPackSizeBatch, rebuildCatalogSnapshots, PackSizeChange } from '../../services/dataStorage';
+import { Product, ProductAlias } from '../../types';
 import { findCatalogHeader } from '../../utils/catalogImport';
-import { classifyPackChange, cleanPackSize, matchPackRows, PackRow } from '../../utils/packSizeImport';
+import { classifyPackChange, cleanPackSize, hasPackConflict, matchPackRows, PackRow } from '../../utils/packSizeImport';
 import { normalizeArabic } from '../../utils/arabicNormalize';
 import { SearchSelect } from '../../components/SearchSelect';
 import { useToastStore } from '../../store/useToastStore';
@@ -28,6 +28,8 @@ export const PackSizeUpdate: React.FC = () => {
   const [overrides, setOverrides] = useState<Record<number, string>>({});
   const [applyOverrides, setApplyOverrides] = useState<Record<number, boolean>>({});
   const [overwrite, setOverwrite] = useState(false);
+  const [aliases, setAliases] = useState<ProductAlias[]>([]);
+  const [saveLinks, setSaveLinks] = useState(true);
   const [filter, setFilter] = useState<Filter>('all');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
@@ -37,7 +39,10 @@ export const PackSizeUpdate: React.FC = () => {
     try { return JSON.parse(localStorage.getItem(UNDO_KEY) || '[]'); } catch { return []; }
   });
 
-  useEffect(() => { void getProducts().then(setProducts).catch(() => error('تعذر تحميل الأصناف.')); }, []);
+  useEffect(() => {
+    void getProducts().then(setProducts).catch(() => error('تعذر تحميل الأصناف.'));
+    void getGlobalProductAliases().then(setAliases).catch(() => setAliases([]));
+  }, []);
 
   const productById = useMemo(() => new Map(products.map((product) => [product.id, product])), [products]);
   const productOptions = useMemo(() => products.map((product) => ({
@@ -54,7 +59,7 @@ export const PackSizeUpdate: React.FC = () => {
     return name ? [{ index, rowNumber: index + 2, name, unit }] : [];
   }), [rawRows, nameCol, unitCol]);
 
-  const autoMatches = useMemo(() => rows.length && products.length ? matchPackRows(rows, products) : [], [rows, products]);
+  const autoMatches = useMemo(() => rows.length && products.length ? matchPackRows(rows, products, aliases) : [], [rows, products, aliases]);
 
   const items = useMemo(() => {
     const base = autoMatches.map((auto) => {
@@ -64,15 +69,13 @@ export const PackSizeUpdate: React.FC = () => {
       return { auto, productId, product, change, manual: auto.row.index in overrides };
     });
     // أكثر من صف يستهدف نفس الصنف بوحدات مختلفة = تعارض؛ لا يُعتمد تلقائياً.
-    const units = new Map<string, Set<string>>();
+    const units = new Map<string, string[]>();
     base.forEach((item) => {
       if (!item.productId || !item.auto.row.unit) return;
-      const set = units.get(item.productId) || new Set<string>();
-      set.add(item.auto.row.unit.toLowerCase());
-      units.set(item.productId, set);
+      units.set(item.productId, [...(units.get(item.productId) || []), item.auto.row.unit]);
     });
     return base.map((item) => {
-      const conflict = Boolean(item.productId && (units.get(item.productId)?.size || 0) > 1);
+      const conflict = Boolean(item.productId && hasPackConflict(units.get(item.productId) || []));
       const eligible = Boolean(item.product && item.auto.row.unit && (item.change === 'new' || item.change === 'different') && !conflict);
       const defaultApply = eligible && (item.change === 'new' || overwrite || item.manual);
       const apply = eligible && (item.auto.row.index in applyOverrides ? applyOverrides[item.auto.row.index] : defaultApply);
@@ -147,10 +150,19 @@ export const PackSizeUpdate: React.FC = () => {
     setBusy(true);
     try {
       const changes = await updateProductsPackSizeBatch(updates);
+      let linked = 0;
+      if (saveLinks) {
+        const links = items.filter((item) => item.manual && item.productId).map((item) => ({ productId: item.productId, rawName: item.auto.row.name }));
+        if (links.length) {
+          const outcome = await saveGlobalProductAliasesBatch(links).catch(() => null);
+          linked = outcome?.saved || 0;
+        }
+      }
       setLastBatch(changes);
       try { localStorage.setItem(UNDO_KEY, JSON.stringify(changes)); } catch { /* التخزين المحلي اختياري */ }
       setRawRows([]); setOverrides({}); setApplyOverrides({}); setFileName('');
-      await finish(`تم تحديث حجم العبوة لـ ${changes.length} صنف. يمكنك التراجع.`);
+      await finish(`تم تحديث حجم العبوة لـ ${changes.length} صنف${linked ? `، وحُفظ ${linked} ربط في القاموس` : ''}. يمكنك التراجع.`);
+      void getGlobalProductAliases().then(setAliases).catch(() => undefined);
     } catch (exception: any) {
       error(`فشل التحديث: ${exception?.message || 'خطأ غير معروف'}`);
     } finally {
@@ -224,6 +236,7 @@ export const PackSizeUpdate: React.FC = () => {
           <label className="text-xs font-bold text-emerald-950">عمود الوحدة<select value={unitCol} onChange={(event) => setUnitCol(event.target.value)} className="mt-1 w-full rounded-xl border border-emerald-200 bg-white px-3 py-2 text-xs font-normal">{headers.map((header) => <option key={header} value={header}>{header}</option>)}</select></label>
         </div>
         <label className="mt-3 flex items-center gap-2 text-xs font-bold text-emerald-950"><input type="checkbox" checked={overwrite} onChange={(event) => setOverwrite(event.target.checked)} /> استبدال العبوة الحالية إذا كانت مختلفة (الافتراضي: ملء الفارغ فقط)</label>
+        <label className="mt-2 flex items-center gap-2 text-xs font-bold text-emerald-950"><input type="checkbox" checked={saveLinks} onChange={(event) => setSaveLinks(event.target.checked)} /> حفظ الروابط اليدوية في قاموس الأسماء ليُتعرَّف عليها تلقائياً في المرات القادمة</label>
       </section>
 
       <section className="rounded-2xl border bg-white p-5 shadow-sm">
