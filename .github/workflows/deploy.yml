@@ -751,6 +751,11 @@ jobs:
           cp -r dist/. ../dist/v76/
           cd ..
 
+      - name: Publish verify page (items review, no login)
+        run: |
+          mkdir -p dist/verify
+          cp -r verify/. dist/verify/
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

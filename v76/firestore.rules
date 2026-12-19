@@ -7,6 +7,41 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // ===== مراجعة الأصناف (verify): صفحة عامة بدون تسجيل دخول، بقيود على الحقول =====
+    function vfStr(d, k) { return !(k in d) || (d[k] is string && d[k].size() <= 200); }
+    function vfItemOk(d) {
+      return d.keys().hasOnly(['tradeName','activeIngredient','form','strength','company','pack','category','orig','st','sTradeName','sActiveIngredient','sCompany','sCategory','lockBy','lockName','lockUntil','updatedAt','updatedBy','createdAt'])
+        && d.tradeName is string && d.tradeName.size() > 0 && d.tradeName.size() <= 200
+        && vfStr(d,'activeIngredient') && vfStr(d,'form') && vfStr(d,'strength') && vfStr(d,'company') && vfStr(d,'pack') && vfStr(d,'category')
+        && vfStr(d,'sTradeName') && vfStr(d,'sActiveIngredient') && vfStr(d,'sCompany') && vfStr(d,'sCategory')
+        && vfStr(d,'lockBy') && vfStr(d,'lockName') && vfStr(d,'updatedBy')
+        && d.st in ['pending','doubtful','confirmed']
+        && d.orig is map
+        && (!('lockUntil' in d) || d.lockUntil is number)
+        && (!('updatedAt' in d) || d.updatedAt is number);
+    }
+    match /verifyItems/{itemId} {
+      allow read: if true;
+      allow create: if vfItemOk(request.resource.data);
+      allow update: if vfItemOk(request.resource.data) && request.resource.data.orig == resource.data.orig;
+      allow delete: if false;
+    }
+    match /verifyLog/{logId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['item','name','by','t','act','f','from','to'])
+        && request.resource.data.by is string && request.resource.data.by.size() <= 40
+        && request.resource.data.t is number
+        && request.resource.data.act in ['confirm','unconfirm','doubt','edit']
+        && (!('name' in request.resource.data) || request.resource.data.name.size() <= 120)
+        && (!('from' in request.resource.data) || request.resource.data.from.size() <= 200)
+        && (!('to' in request.resource.data) || request.resource.data.to.size() <= 200);
+      allow update, delete: if false;
+    }
+    match /verifyMeta/imports {
+      allow read: if true;
+      allow write: if request.resource.data.keys().hasOnly(['files']) && request.resource.data.files is list && request.resource.data.files.size() <= 100;
+    }
+
     // Helper functions
     function isSignedIn() {
       return request.auth != null;

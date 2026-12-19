@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f9d7a">
+<title>مراجعة الأصناف | لينك فارما</title>
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--tx:#14211d;--mu:#6b7c76;--bd:#dfe7e4;--pr:#0f9d7a;--prd:#0b7a5f;--wa:#d98a00;--ok:#0f9d7a;--rd:#d64545;--sh:0 1px 3px rgba(0,0,0,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1715;--card:#17211e;--tx:#e8f0ed;--mu:#8fa39c;--bd:#26342f;--sh:none}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;padding-bottom:90px}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd);padding:10px 14px 0;padding-top:max(10px,env(safe-area-inset-top))}
+.row{display:flex;align-items:center;gap:8px}
+h1{font-size:16px;margin:0;flex:1}
+#cnt{font-size:13px;color:var(--mu);background:none;border:0;cursor:pointer;font-family:inherit}
+#cnt b{color:var(--pr)}
+.prog{height:5px;background:var(--bd);border-radius:9px;margin:8px 0;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--pr);transition:width .3s}
+.tabs{display:flex;gap:4px}
+.tab{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-weight:700;padding:10px 2px;border-bottom:3px solid transparent;cursor:pointer}
+.tab.on{color:var(--pr);border-color:var(--pr)}
+.tab small{display:block;font-weight:400;font-size:11px}
+.tools{display:flex;gap:6px;padding:10px 14px 0;flex-wrap:wrap}
+.tools button,.tools select{font:inherit;font-size:13px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 10px;cursor:pointer}
+.sr{display:flex;gap:6px;padding:10px 14px 4px}
+.sr select{width:105px;font:inherit;font-size:13px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:0 6px}
+.sr input{flex:1;min-width:0;font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:11px 12px}
+main{padding:8px 14px;display:grid;gap:10px;max-width:760px;margin:0 auto}
+.card{background:var(--card);border-radius:14px;box-shadow:var(--sh);border:1px solid var(--bd);border-inline-start:5px solid var(--wa);padding:12px}
+.card.st-confirmed{border-inline-start-color:var(--ok)}
+.card.st-doubtful{border-inline-start-color:var(--rd)}
+.card.locked{opacity:.6}
+.top{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.f.main{grid-column:1/-1}
+.f label{display:block;font-size:11px;color:var(--mu)}
+.f .v{min-height:30px;padding:4px 6px;margin:0 -6px;border-radius:8px;word-break:break-word;cursor:text}
+.f .v:active,.f .v:focus{background:var(--bg);outline:none}
+.f.main .v{font-size:17px;font-weight:800}
+.f .v s{color:var(--rd);font-size:12px;font-weight:400;margin-inline-end:4px}
+.f input{width:100%;font:inherit;border:2px solid var(--pr);border-radius:8px;padding:6px 8px;background:var(--card);color:var(--tx)}
+.btns{display:flex;gap:8px;margin-top:10px}
+.btns button{flex:1;font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 4px;cursor:pointer;background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
+.btns .ok{background:var(--pr);color:#fff;border-color:var(--pr);flex:2}
+.btns .no{color:var(--rd)}
+.btns .ed{flex:.7}
+.more{display:block;margin:6px auto;font:inherit;font-weight:700;background:var(--card);color:var(--pr);border:1px solid var(--pr);border-radius:10px;padding:11px 26px;cursor:pointer}
+.empty{text-align:center;color:var(--mu);padding:40px 10px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#14211d;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90vw}
+#toast.on{opacity:1}
+dialog{border:0;border-radius:16px;padding:18px;width:min(92vw,420px);background:var(--card);color:var(--tx)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog input{width:100%;font:inherit;border:1px solid var(--bd);border-radius:10px;padding:11px;background:var(--bg);color:var(--tx);margin:10px 0}
+dialog button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;background:var(--pr);color:#fff}
+dialog button.g{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
+#logList{max-height:55vh;overflow:auto;font-size:13px;margin:10px 0}
+#logList div{padding:7px 0;border-bottom:1px solid var(--bd)}
+#logList small{color:var(--mu)}
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><h1>مراجعة الأصناف</h1><button id="cnt" title="تحديث العدّاد">…</button></div>
+  <div class="prog"><i id="bar"></i></div>
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-t="pending">غير مؤكد<small>…</small></button>
+    <button class="tab" data-t="doubtful">مشكوك فيه<small>…</small></button>
+    <button class="tab" data-t="confirmed">مؤكد<small>…</small></button>
+  </div>
+</header>
+<div class="sr">
+  <select id="sf">
+    <option value="sTradeName">الاسم التجاري</option>
+    <option value="sActiveIngredient">المادة الفعالة</option>
+    <option value="sCompany">الشركة</option>
+    <option value="sCategory">الفئة</option>
+  </select>
+  <input id="q" type="search" placeholder="ابحث (بداية الاسم)…" autocomplete="off">
+</div>
+<div class="tools">
+  <button id="bImp">⬆ استيراد Excel</button>
+  <button id="bExp">⬇ تصدير المؤكد</button>
+  <button id="bLog">📜 السجل</button>
+  <button id="bName">👤 <span id="nm">اسمي</span></button>
+  <input id="file" type="file" accept=".xlsx,.xls,.csv" hidden>
+</div>
+<main id="list"></main>
+<button class="more" id="more" hidden>تحميل المزيد</button>
+<div id="toast"></div>
+
+<dialog id="nameDlg"><form method="dialog">
+  <b>اكتب اسمك</b><div style="font-size:13px;color:var(--mu)">يظهر في السجل وعلى الأصناف التي تعمل عليها.</div>
+  <input id="nameIn" maxlength="40" placeholder="الاسم" autocomplete="off">
+  <button value="ok">حفظ</button>
+</form></dialog>
+
+<dialog id="logDlg"><b>سجل التعديلات</b><div id="logList"></div>
+  <button class="g" id="logMore">المزيد</button> <button id="logClose" type="button">إغلاق</button>
+</dialog>
+
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,query,where,orderBy,limit,startAt,startAfter,endAt,endBefore,documentId,onSnapshot,getDocs,getDoc,setDoc,updateDoc,writeBatch,getCountFromServer} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+const cfg={apiKey:'AIzaSyDgKxltoVlUxjOAqqhACmZagGLHLbvoP_I',authDomain:'refined-might-8mn89.firebaseapp.com',projectId:'refined-might-8mn89',appId:'1:652233191904:web:df3333c93f1281619f3b85'};
+const DB_ID='ai-studio-db7166d9-197a-4088-a47b-4865511559c0';
+const app=initializeApp(cfg);
+let db;
+try{db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()}),experimentalAutoDetectLongPolling:true,ignoreUndefinedProperties:true},DB_ID)}
+catch(e){db=initializeFirestore(app,{experimentalAutoDetectLongPolling:true,ignoreUndefinedProperties:true},DB_ID)}
+const COL=collection(db,'verifyItems'),LOG=collection(db,'verifyLog');
+
+const F=['tradeName','activeIngredient','form','strength','company','pack','category'];
+const L={tradeName:'الاسم التجاري',activeIngredient:'المادة الفعالة',form:'الشكل',strength:'التركيز',company:'الشركة',pack:'العبوة',category:'الفئة'};
+const SF={tradeName:'sTradeName',activeIngredient:'sActiveIngredient',company:'sCompany',category:'sCategory'};
+const ST={pending:'غير مؤكد',doubtful:'مشكوك فيه',confirmed:'مؤكد'};
+const PAGE=30,LOCK=120000;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
+const ls={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const DEV=(()=>{let d=ls.get('vf_dev');if(!d){d=Math.random().toString(36).slice(2,12);ls.set('vf_dev',d)}return d})();
+let NAME=ls.get('vf_name','');
+const rid=()=>{const c='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';let s='';for(let i=0;i<20;i++)s+=c[Math.random()*62|0];return s};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
+
+/* الاسم */
+const syncName=()=>{$('#nm').textContent=NAME||'اسمي'};syncName();
+function askName(force){return new Promise(res=>{if(NAME&&!force)return res(NAME);const d=$('#nameDlg');$('#nameIn').value=NAME;d.addEventListener('close',()=>{const v=$('#nameIn').value.trim().slice(0,40);if(v){NAME=v;ls.set('vf_name',v);syncName()}res(NAME)},{once:true});d.showModal()})}
+$('#bName').onclick=()=>askName(true);
+
+/* قوائم الإكمال التلقائي (محلية، بدون قراءات) */
+const AC=ls.get('vf_ac',{});let acT;
+function learn(d){let ch=false;for(const k of ['activeIngredient','company','category','strength','form','pack']){const v=(d[k]||'').trim();if(!v)continue;const a=AC[k]||(AC[k]=[]);if(!a.includes(v)&&a.length<3000){a.push(v);ch=true}}if(ch){clearTimeout(acT);acT=setTimeout(()=>ls.set('vf_ac',AC),1500)}}
+function dl(k){let e=document.getElementById('dl-'+k);if(!e){e=document.createElement('datalist');e.id='dl-'+k;document.body.appendChild(e)}e.innerHTML=(AC[k]||[]).map(v=>`<option value="${esc(v)}">`).join('')}
+
+/* الحالة */
+let tab='pending',mode='list',lim=PAGE,rStart=rid(),A=[],B=[],S=[],unA=null,unB=null,unS=null,bNeed=-1;
+const data=new Map(),els=new Map();let editing=null,pendingR=false;
+const counts={pending:0,doubtful:0,confirmed:0};
+const mk=s=>({id:s.id,...s.data()});
+
+/* العدّاد */
+let cT=0;
+async function refreshCounts(){cT=Date.now();try{const r=await Promise.all(['pending','doubtful','confirmed'].map(s=>getCountFromServer(query(COL,where('st','==',s)))));['pending','doubtful','confirmed'].forEach((s,i)=>counts[s]=r[i].data().count);paintCounts()}catch(e){console.warn(e)}}
+function paintCounts(){const tot=counts.pending+counts.doubtful+counts.confirmed,p=tot?Math.round(counts.confirmed/tot*100):0;
+$('#cnt').innerHTML=`تم تأكيد <b>${counts.confirmed}</b> من <b>${tot}</b> (${p}%)`;$('#bar').style.width=p+'%';
+document.querySelectorAll('.tab').forEach(b=>b.querySelector('small').textContent=counts[b.dataset.t])}
+$('#cnt').onclick=refreshCounts;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-cT>120000)refreshCounts()});
+
+/* الاستماع (قراءات قليلة: نافذة واحدة + تحديثات فقط) */
+function listen(){
+ unA&&unA();unB&&unB();unS&&unS();unA=unB=unS=null;bNeed=-1;B=[];A=[];S=[];
+ if(mode==='search'){
+  const f=$('#sf').value,q=norm($('#q').value);
+  unS=onSnapshot(query(COL,orderBy(f),startAt(q),endAt(q+'\uf8ff'),limit(lim)),s=>{S=s.docs.map(mk);render()},e=>toast('تعذر البحث'));return}
+ const w=where('st','==',tab);
+ unA=onSnapshot(query(COL,w,orderBy(documentId()),startAt(rStart),limit(lim)),s=>{A=s.docs.map(mk);ensureB(w);render()},e=>{console.error(e);toast('تعذر التحميل — تحقق من قواعد Firestore')});
+}
+function ensureB(w){const need=lim-A.length;if(need<=0){unB&&unB();unB=null;B=[];bNeed=-1;return}
+ if(need===bNeed)return;unB&&unB();bNeed=need;
+ unB=onSnapshot(query(COL,w,orderBy(documentId()),endBefore(rStart),limit(need)),s=>{B=s.docs.map(mk);render()})}
+$('#more').onclick=()=>{lim+=PAGE;listen()};
+
+/* العرض */
+const sig=d=>JSON.stringify([F.map(k=>d[k]||''),d.st,d.lockBy,d.lockUntil>Date.now(),d.orig&&F.map(k=>d.orig[k]||'')]);
+function fill(el,d){
+ const lk=d.lockUntil>Date.now()&&d.lockBy!==DEV;
+ el.className='card st-'+d.st+(lk?' locked':'');el.dataset.id=d.id;el.dataset.sig=sig(d);
+ let h=`<div class="top"><span>${ST[d.st]||''}${d.updatedBy?' · '+esc(d.updatedBy):''}</span>${lk?`<span>🔒 ${esc(d.lockName||'')}</span>`:''}</div><div class="grid">`;
+ for(const k of F){const v=d[k]||'',o=(d.orig&&d.orig[k])||'';
+  h+=`<div class="f${k==='tradeName'?' main':''}" data-k="${k}"><label>${L[k]}</label><div class="v" tabindex="0">${v!==o?`<s>${esc(o)||'—'}</s>`:''}<span>${esc(v)||'—'}</span></div></div>`}
+ h+='</div><div class="btns">';
+ if(d.st==='confirmed')h+='<button class="no" data-a="pending">↩ تراجع عن التأكيد</button>';
+ else{h+='<button class="ok" data-a="confirmed">✓ تأكيد</button>';h+=d.st==='doubtful'?'<button data-a="pending">↩ غير مؤكد</button>':'<button data-a="doubtful">؟ مشكوك</button>'}
+ h+='<button class="ed" data-a="edit">✎</button></div>';
+ el.innerHTML=h}
+function render(){
+ if(editing){pendingR=true;return}
+ pendingR=false;
+ const arr=mode==='search'?S:[...A,...B],ids=new Set(),fr=document.createDocumentFragment();
+ for(const d of arr){ids.add(d.id);data.set(d.id,d);learn(d);let el=els.get(d.id);
+  if(!el){el=document.createElement('article');els.set(d.id,el);fill(el,d)}else if(el.dataset.sig!==sig(d))fill(el,d);
+  fr.appendChild(el)}
+ for(const id of els.keys())if(!ids.has(id))els.delete(id);
+ const l=$('#list');l.replaceChildren(fr);
+ if(!arr.length){l.innerHTML=`<div class="empty">${mode==='search'?'لا نتائج':'لا توجد أصناف هنا 🎉'}</div>`}
+ $('#more').hidden=arr.length<lim}
+
+/* التعديل */
+const iso=()=>Date.now();
+function lockedByOther(d){return d.lockUntil>Date.now()&&d.lockBy!==DEV}
+async function claim(d){if(d.lockBy===DEV&&d.lockUntil>Date.now()+20000)return;try{await updateDoc(doc(COL,d.id),{lockBy:DEV,lockName:NAME,lockUntil:Date.now()+LOCK})}catch(e){}}
+function logOp(b,d,o){b.set(doc(LOG),{item:d.id,name:(d.tradeName||'').slice(0,120),by:NAME,t:Date.now(),...o})}
+async function startEdit(card,k){
+ const d=data.get(card.dataset.id);if(!d||editing)return;
+ if(lockedByOther(d))return toast('🔒 '+(d.lockName||'شخص آخر')+' يعمل على هذا الصنف');
+ if(!await askName())return;
+ claim(d);
+ const f=card.querySelector(`.f[data-k="${k}"]`),v=f.querySelector('.v');
+ const inp=document.createElement('input');inp.value=d[k]||'';inp.maxLength=200;
+ if(AC[k]){dl(k);inp.setAttribute('list','dl-'+k)}
+ v.replaceWith(inp);editing={id:d.id,k};inp.focus();inp.select();
+ let done=false;
+ const fin=async save=>{if(done)return;done=true;const nv=inp.value.trim();editing=null;
+  if(save&&nv!==(d[k]||'')){fill(card,{...(data.get(d.id)||d),[k]:nv});saveField(d,k,nv)}
+  else fill(card,data.get(d.id)||d);
+  render()};
+ inp.onblur=()=>fin(true);
+ inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();inp.blur()}else if(e.key==='Escape'){fin(false)}}}
+async function saveField(d,k,nv){
+ const b=writeBatch(db),upd={[k]:nv,updatedAt:iso(),updatedBy:NAME,lockUntil:0,lockBy:'',lockName:''};
+ if(SF[k])upd[SF[k]]=norm(nv);
+ b.update(doc(COL,d.id),upd);logOp(b,d,{act:'edit',f:k,from:(d[k]||'').slice(0,200),to:nv.slice(0,200)});
+ try{await b.commit()}catch(e){toast('تعذر الحفظ');console.error(e)}}
+async function setStatus(d,st){
+ if(lockedByOther(d))return toast('🔒 '+(d.lockName||'شخص آخر')+' يعمل على هذا الصنف');
+ if(!await askName())return;
+ const from=d.st,b=writeBatch(db);
+ b.update(doc(COL,d.id),{st,updatedAt:iso(),updatedBy:NAME,lockUntil:0,lockBy:'',lockName:''});
+ logOp(b,d,{act:st==='confirmed'?'confirm':st==='doubtful'?'doubt':'unconfirm'});
+ counts[from]=Math.max(0,counts[from]-1);counts[st]++;paintCounts();
+ try{await b.commit();toast(st==='confirmed'?'✓ تم التأكيد':st==='doubtful'?'وُضع كمشكوك فيه':'أُعيد لغير مؤكد')}catch(e){counts[from]++;counts[st]--;paintCounts();toast('تعذر الحفظ');console.error(e)}}
+
+$('#list').addEventListener('click',e=>{
+ const card=e.target.closest('.card');if(!card)return;
+ const btn=e.target.closest('button[data-a]');
+ if(btn){const d=data.get(card.dataset.id);if(!d)return;const a=btn.dataset.a;a==='edit'?startEdit(card,'tradeName'):setStatus(d,a);return}
+ const v=e.target.closest('.v');if(v)startEdit(card,v.parentElement.dataset.k)});
+
+/* التبويبات والبحث */
+$('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;tab=b.dataset.t;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+ if(mode==='search'){$('#q').value='';mode='list'}lim=PAGE;rStart=rid();listen()};
+let qT;$('#q').oninput=()=>{clearTimeout(qT);qT=setTimeout(()=>{const q=norm($('#q').value);const m=q.length>=2?'search':'list';
+ if(m==='list'&&mode==='list')return;mode=m;lim=PAGE;if(m==='list')rStart=rid();listen()},450)};
+$('#sf').onchange=()=>{if(mode==='search'){lim=PAGE;listen()}};
+
+/* السجل */
+let logLast=null;
+async function loadLog(first){
+ if(first){logLast=null;$('#logList').innerHTML=''}
+ const q=logLast?query(LOG,orderBy('t','desc'),startAfter(logLast),limit(30)):query(LOG,orderBy('t','desc'),limit(30));
+ const s=await getDocs(q);if(s.docs.length)logLast=s.docs[s.docs.length-1];
+ const A={confirm:'أكّد',unconfirm:'تراجع عن تأكيد',doubt:'وضع مشكوكاً',edit:'عدّل'};
+ $('#logList').insertAdjacentHTML('beforeend',s.docs.map(x=>{const r=x.data();
+  return `<div><b>${esc(r.by)}</b> ${A[r.act]||r.act} «${esc(r.name)}»${r.act==='edit'?`<br><small>${esc(L[r.f]||r.f)}: ${esc(r.from)||'—'} ← ${esc(r.to)||'—'}</small>`:''}<br><small>${new Date(r.t).toLocaleString('ar')}</small></div>`}).join(''));
+ $('#logMore').hidden=s.docs.length<30}
+$('#bLog').onclick=()=>{$('#logDlg').showModal();loadLog(true)};
+$('#logMore').onclick=()=>loadLog(false);$('#logClose').onclick=()=>$('#logDlg').close();
+
+/* Excel */
+function loadX(){return window.XLSX?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=r;s.onerror=j;document.head.appendChild(s)})}
+const AL={tradeName:['الاسم التجاري','الاسم','اسم الصنف','اسم المنتج','الصنف','name','tradename','trade name'],
+activeIngredient:['المواد الفعالة','المادة الفعالة','المادة','active','activeingredient','active ingredient'],
+form:['الشكل الدوائي','الشكل','form'],strength:['التركيز','الجرعة','strength'],
+company:['الشركة المصنعة','الشركة','المصنع','company','manufacturer'],
+pack:['حجم العبوة','العبوة','الحجم','pack','packsize','pack size'],
+category:['التصنيف','الفئة','category']};
+$('#bExp').onclick=async()=>{
+ try{toast('جارٍ التجهيز…');await loadX();
+ const s=await getDocs(query(COL,where('st','==','confirmed')));
+ const rows=s.docs.map(x=>{const d=x.data(),r={};for(const k of F)r[L[k]]=d[k]||'';r['تم التعديل']=F.some(k=>(d[k]||'')!==((d.orig&&d.orig[k])||''))?'نعم':'لا';r['المؤكِّد']=d.updatedBy||'';return r});
+ if(!rows.length)return toast('لا توجد أصناف مؤكدة');
+ const ws=XLSX.utils.json_to_sheet(rows);ws['!rtl']=true;const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'المؤكد');XLSX.writeFile(wb,'الاصناف-المؤكدة.xlsx');toast('تم التصدير ('+rows.length+')')}catch(e){console.error(e);toast('تعذر التصدير')}};
+$('#bImp').onclick=async()=>{if(await askName())$('#file').click()};
+$('#file').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{await loadX();const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
+ const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});if(!rows.length)return toast('الملف فارغ');
+ const hm={};for(const h of Object.keys(rows[0])){const n=norm(h);for(const k of F){if(!hm[k]&&AL[k].some(a=>norm(a)===n))hm[k]=h}}
+ if(!hm.tradeName)return toast('لم أجد عمود «الاسم التجاري»');
+ const clean=v=>{v=String(v??'').trim();return v==='غير محددة'||v==='-'?'':v.slice(0,200)};
+ const items=rows.map(r=>{const o={};for(const k of F)o[k]=hm[k]?clean(r[hm[k]]):'';return o}).filter(o=>o.tradeName);
+ const sg=f.name+':'+items.length,mref=doc(db,'verifyMeta','imports'),ms=await getDoc(mref),done=(ms.exists()&&ms.data().files)||[];
+ if(done.includes(sg)&&!confirm('هذا الملف استُورد سابقاً. الاستيراد مرة ثانية يكرر الأصناف. متابعة؟'))return;
+ if(!confirm('استيراد '+items.length+' صنف؟'))return;
+ for(let i=0;i<items.length;i+=400){const b=writeBatch(db);
+  for(const o of items.slice(i,i+400)){const r=doc(COL);b.set(r,{...o,orig:{...o},st:'pending',sTradeName:norm(o.tradeName),sActiveIngredient:norm(o.activeIngredient),sCompany:norm(o.company),sCategory:norm(o.category),lockBy:'',lockName:'',lockUntil:0,updatedAt:iso(),updatedBy:NAME,createdAt:iso()})}
+  await b.commit();toast('تم '+Math.min(i+400,items.length)+' / '+items.length)}
+ await setDoc(mref,{files:[...done,sg].slice(-100)});
+ toast('اكتمل الاستيراد');refreshCounts();rStart=rid();listen()}catch(err){console.error(err);toast('فشل الاستيراد — راجع قواعد Firestore')}};
+
+refreshCounts();listen();
+</script>
+</body>
+</html>
