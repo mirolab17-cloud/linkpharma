@@ -212,3 +212,40 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .lp-hero-btn { display:inline-flex; align-items:center; gap:.4rem; padding:.55rem .95rem; border-radius:.9rem; font-size:.75rem; font-weight:800; background: rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35); color:#fff; backdrop-filter: blur(6px); transition: background .2s; }
 .lp-hero-btn:hover { background: rgba(255,255,255,.3); }
 .lp-hero-btn:disabled { opacity:.6; }
+
+
+/* V77 — image-aware cinematic pharmacy catalogue (Stride-inspired product motion) */
+.lp-catalog-card { transform-style:preserve-3d; animation:lp-catalog-enter .62s cubic-bezier(.2,.75,.25,1) both; }
+.lp-catalog-card:nth-child(3n + 2) { animation-delay:70ms; }
+.lp-catalog-card:nth-child(3n) { animation-delay:140ms; }
+.lp-product-media { position:relative; height:clamp(148px,18vw,190px); overflow:hidden; isolation:isolate; display:grid; place-items:center; background:radial-gradient(ellipse at 50% 38%,#effff9 0%,#e5f8f1 48%,#f7fbfa 100%); border-bottom:1px solid rgba(16,185,129,.12); }
+.lp-product-media::before { content:""; position:absolute; inset:0; opacity:.36; background-image:linear-gradient(rgba(15,157,122,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(15,157,122,.08) 1px,transparent 1px); background-size:26px 26px; mask-image:radial-gradient(ellipse at center,#000,transparent 76%); }
+.lp-product-media img { position:relative; z-index:2; width:100%; height:100%; object-fit:contain; padding:14px 18px; transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s; filter:drop-shadow(0 14px 15px rgba(15,80,65,.12)); }
+.lp-catalog-card:hover .lp-product-media img { transform:translateY(-4px) scale(1.055) rotate(-1deg); }
+.lp-product-placeholder { position:absolute; inset:0; display:grid; place-items:center; overflow:hidden; }
+.lp-product-symbol { position:relative; z-index:1; width:78px; height:78px; display:grid; place-items:center; border:1px solid rgba(16,185,129,.25); border-radius:25px; color:#0b9877; background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(215,250,237,.82)); box-shadow:0 18px 38px rgba(12,125,99,.14),inset 0 1px 0 #fff; transform:rotate(-9deg); animation:lp-product-float 5s ease-in-out infinite; }
+.lp-product-placeholder-label { position:absolute; bottom:16px; color:#5a9c8a; font-size:9px; letter-spacing:.24em; font-weight:900; }
+.lp-product-orbit { position:absolute; width:142px; height:142px; border:1px solid rgba(16,185,129,.25); border-radius:50%; transform:rotateX(66deg) rotateZ(-24deg); }
+.lp-product-orbit-one { animation:lp-product-orbit 12s linear infinite; }
+.lp-product-orbit-two { width:190px;height:190px;border-color:rgba(20,184,166,.15);transform:rotateX(66deg) rotateZ(28deg);animation:lp-product-orbit 16s linear infinite reverse; }
+.lp-product-media-tag { position:absolute; z-index:3; top:12px; right:12px; padding:6px 10px; border:1px solid rgba(255,255,255,.8); border-radius:999px; background:rgba(255,255,255,.78); color:#087b63; font-size:9px; font-weight:900; backdrop-filter:blur(10px); box-shadow:0 5px 16px rgba(12,125,99,.08); }
+.lp-product-media.has-image .lp-product-placeholder { display:none; }
+.lp-product-media.image-fallback .lp-product-placeholder { display:grid; }
+.lp-product-media.image-fallback img { display:none; }
+.lp-offer-footer { margin-top:3px; }
+@keyframes lp-catalog-enter { from { opacity:0; transform:translateY(18px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
+@keyframes lp-product-float { 0%,100% { transform:translateY(0) rotate(-9deg); } 50% { transform:translateY(-8px) rotate(-5deg); } }
+@keyframes lp-product-orbit { from { rotate:0deg; } to { rotate:360deg; } }
+@supports (animation-timeline:view()) {
+  .lp-catalog-card { animation:lp-catalog-scroll linear both; animation-timeline:view(); animation-range:entry 0% entry 32%; }
+  @keyframes lp-catalog-scroll { from { opacity:.35; transform:translateY(22px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
+}
+@media(max-width:640px) {
+  .lp-product-media { height:154px; }
+  .lp-product-media img { padding:12px 24px; }
+  .lp-product-symbol { width:68px;height:68px;border-radius:22px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .lp-catalog-card,.lp-product-symbol,.lp-product-orbit-one,.lp-product-orbit-two { animation:none!important; }
+  .lp-catalog-card,.lp-product-media img { transition:none!important; }
+}
