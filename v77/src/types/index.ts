@@ -79,6 +79,8 @@ export interface ProductAlias {
   form?: string;
   packSize?: string;
   barcode?: string;
+  /** Optional externally hosted catalogue image. */
+  imageUrl?: string;
   identityKey: string;
   createdAt: string;
   createdByUid: string;
