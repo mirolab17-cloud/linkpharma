@@ -751,6 +751,20 @@ jobs:
           cp -r dist/. ../dist/v76/
           cd ..
 
+          # Build V77: cinematic pharmacy experience based on V76
+          cd v77
+          npm ci --legacy-peer-deps --no-audit --no-fund
+          npm run lint
+          npm run test:catalog-import
+          npm run test:product-matching
+          npm run test:quick-link
+          npm run test:alias-suggestions
+          npx tsx test/importRows.test.ts
+          npm run build
+          mkdir -p ../dist/v77
+          cp -r dist/. ../dist/v77/
+          cd ..
+
       - name: Publish verify page (items review, no login)
         run: |
           mkdir -p dist/verify
