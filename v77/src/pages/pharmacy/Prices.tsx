@@ -71,6 +71,17 @@ const dailyPriceSeed = new Date().toISOString().slice(0, 10);
 const stablePriceRank = (value: string) => { let hash = 2166136261; for (let i = 0; i < value.length; i += 1) { hash ^= value.charCodeAt(i); hash = Math.imul(hash, 16777619); } return hash >>> 0; };
 const nameCollator = new Intl.Collator('ar', { numeric: true, sensitivity: 'base' });
 
+// يدعم أكثر من اسم حقل للصورة حتى تظهر الصور القديمة والجديدة دون كسر السجلات.
+const getProductImageUrl = (product: Product): string | null => {
+  const data = product as Product & {
+    imageUrl?: string; imageURL?: string; image?: string;
+    photoUrl?: string; photoURL?: string; thumbnailUrl?: string;
+  };
+  const candidate = [data.imageUrl, data.imageURL, data.image, data.photoUrl, data.photoURL, data.thumbnailUrl]
+    .find((value) => typeof value === 'string' && /^https?:\\/\\//i.test(value.trim()));
+  return candidate ? candidate.trim() : null;
+};
+
 const priceKey = (price: PriceRecord) =>
   price.id || [price.productId, price.supplierId, price.price, price.bonus || '', price.updatedAt || ''].join('|');
 
@@ -1002,12 +1013,38 @@ export const PharmacyPrices: React.FC = () => {
                 : 0;
 
               return (
-                <div
+                <article
                   key={product.id}
-                  className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md transition-all flex flex-col justify-between overflow-hidden"
+                  className="lp-catalog-card group bg-white dark:bg-slate-900 rounded-[1.35rem] border border-emerald-100/90 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-500 flex flex-col justify-between overflow-hidden"
                 >
-                  {/* رأس بطاقة الدواء — يُبنى حسب إعدادات الإدارة (صفحة تخصيص الكرت) */}
-                  <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800">
+                  {(() => {
+                    const imageUrl = getProductImageUrl(product);
+                    return (
+                      <div className={`lp-product-media ${imageUrl ? 'has-image' : 'no-image'}`}>
+                        {imageUrl ? (
+                          <img
+                            src={imageUrl}
+                            alt={product.tradeName}
+                            loading="lazy"
+                            decoding="async"
+                            onError={(event) => {
+                              event.currentTarget.style.display = 'none';
+                              event.currentTarget.parentElement?.classList.add('image-fallback');
+                            }}
+                          />
+                        ) : null}
+                        <div className="lp-product-placeholder" aria-hidden="true">
+                          <span className="lp-product-orbit lp-product-orbit-one" />
+                          <span className="lp-product-orbit lp-product-orbit-two" />
+                          <span className="lp-product-symbol"><Pill className="w-10 h-10" /></span>
+                          <span className="lp-product-placeholder-label">LINKPHARMA</span>
+                        </div>
+                        <span className="lp-product-media-tag">{product.productType === 'medical_supply' ? 'مستلزم طبي' : product.productType === 'other' ? 'منتج غير دوائي' : 'كتالوج الأصناف'}</span>
+                      </div>
+                    );
+                  })()}
+                  {/* رأس بطاقة الصنف — بيانات منظمة وقابلة للقراءة */}
+                  <div className="p-4 sm:p-5 border-b border-emerald-50 dark:border-slate-800">
                     <div className="flex items-start justify-between gap-3">
                       <h3 className="flex-1 font-extrabold text-base text-slate-900 dark:text-white leading-snug">
                         {productCardTitle(product, cardConfig) || productDisplayName(product)}
@@ -1195,62 +1232,18 @@ export const PharmacyPrices: React.FC = () => {
                                 </div>
                               </div>
 
-                              {/* التحكم بالكمية وزر الإضافة للسلة */}
-                              {priceRec.available ? (
-                                <div className="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-700/60">
-                                  <div className="flex items-center border border-slate-200 dark:border-slate-600 rounded-lg bg-slate-50 dark:bg-slate-700/50 overflow-hidden shrink-0">
-                                    <button
-                                      type="button"
-                                      onClick={() => setQty(itemKey, qty - 1)}
-                                      className="px-2 py-1 text-slate-600 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600 text-xs font-bold"
-                                    >
-                                      -
-                                    </button>
-                                    <input
-                                      type="number"
-                                      min={1}
-                                      value={qty}
-                                      onChange={(e) => setQty(itemKey, parseInt(e.target.value) || 1)}
-                                      className="w-10 text-center text-xs font-bold text-slate-800 dark:text-slate-100 bg-transparent focus:outline-hidden font-mono"
-                                    />
-                                    <button
-                                      type="button"
-                                      onClick={() => setQty(itemKey, qty + 1)}
-                                      className="px-2 py-1 text-slate-600 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600 text-xs font-bold"
-                                    >
-                                      +
-                                    </button>
-                                  </div>
-
-                                  <button
-                                    type="button"
-                                    onClick={() => handleAddToCart(product, priceRec, sup)}
-                                    className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all active:scale-95 ${
-                                      isJustAdded
-                                        ? 'bg-emerald-600 text-white shadow-xs'
-                                        : 'bg-[#0f9d7a] hover:bg-[#0c8567] text-white shadow-xs'
-                                    }`}
-                                  >
-                                    {isJustAdded ? (
-                                      <>
-                                        <Check className="w-3.5 h-3.5" />
-                                        <span>تمت الإضافة!</span>
-                                      </>
-                                    ) : (
-                                      <>
-                                        <ShoppingCart className="w-3.5 h-3.5" />
-                                        <span>أضف للسلة</span>
-                                      </>
-                                    )}
-                                  </button>
-                                </div>
-                              ) : (
-                                <div className="pt-2 border-t border-slate-100 dark:border-slate-700/60 text-center">
-                                  <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500">
-                                    غير متاح للطلب حالياً
-                                  </span>
-                                </div>
-                              )}
+                              <div className="lp-offer-footer pt-2 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between gap-2">
+                                <span className={`text-[10px] font-bold ${priceRec.available ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-400'}`}>
+                                  {priceRec.available ? 'بيانات العرض متاحة' : 'العرض غير متاح حالياً'}
+                                </span>
+                                <Link
+                                  to={`/app/prices/${product.id}`}
+                                  className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:hover:bg-emerald-950/70 border border-emerald-100 dark:border-emerald-900 px-3 py-2 text-[11px] font-extrabold text-emerald-800 dark:text-emerald-300 transition-colors"
+                                >
+                                  عرض تفاصيل الصنف
+                                  <History className="w-3.5 h-3.5" />
+                                </Link>
+                              </div>
                             </div>
                           );
                         })
@@ -1258,7 +1251,7 @@ export const PharmacyPrices: React.FC = () => {
                       {prodPrices.length > 3 && <button type="button" onClick={() => setExpandedSupplierProducts((previous) => { const next = new Set(previous); next.has(product.id) ? next.delete(product.id) : next.add(product.id); return next; })} className="mt-2 w-full rounded-xl border border-emerald-200 bg-white py-2 text-xs font-bold text-[#0f9d7a]">{expandedSupplierProducts.has(product.id) ? 'إخفاء بقية المستودعات' : `عرض كل المستودعات (${prodPrices.length})`}</button>}
                     </div>
                   </div>
-                </div>
+                </article>
               );
             })}
           </div>
