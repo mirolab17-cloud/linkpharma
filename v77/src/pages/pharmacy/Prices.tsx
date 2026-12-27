@@ -78,7 +78,7 @@ const getProductImageUrl = (product: Product): string | null => {
     photoUrl?: string; photoURL?: string; thumbnailUrl?: string;
   };
   const candidate = [data.imageUrl, data.imageURL, data.image, data.photoUrl, data.photoURL, data.thumbnailUrl]
-    .find((value) => typeof value === 'string' && /^https?:\\/\\//i.test(value.trim()));
+    .find((value) => typeof value === 'string' && (value.trim().startsWith('https://') || value.trim().startsWith('http://')));
   return candidate ? candidate.trim() : null;
 };
 
